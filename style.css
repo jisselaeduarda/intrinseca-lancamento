@@ -392,3 +392,107 @@ h1 {
     transition-duration: .01ms !important;
   }
 }
+
+/* ANIMAÇÕES DO PRÉ-LANÇAMENTO */
+
+.titulo-digitando {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 1.2em;
+  white-space: nowrap;
+}
+
+.cursor-digitacao {
+  display: inline-block;
+  width: 2px;
+  height: .75em;
+  margin-left: 5px;
+  background: var(--dourado);
+  animation: piscarCursor .8s step-end infinite;
+}
+
+@keyframes piscarCursor {
+  50% { opacity: 0; }
+}
+
+/* Animações só são ativadas pelo JavaScript */
+.animacoes-ativas .foto-modelo {
+  animation: revelarFoto 1.8s ease-out both;
+}
+
+.animacoes-ativas .marca {
+  animation: revelarElemento 1.3s ease-out both;
+}
+
+.animacoes-ativas .subtitulo {
+  animation: revelarElemento 1.1s ease-out 2.4s both;
+}
+
+.animacoes-ativas .colecao {
+  animation: revelarColecao 1.4s ease-out 3.1s both;
+}
+
+.animacoes-ativas .data {
+  animation: revelarElemento 1s ease-out 4.3s both;
+}
+
+.animacoes-ativas .contador-area {
+  animation: revelarElemento 1s ease-out 5.1s both;
+}
+
+.animacoes-ativas .botao-instagram:not([hidden]) {
+  animation: revelarElemento 1s ease-out 5.8s both;
+}
+
+@keyframes revelarFoto {
+  from {
+    opacity: 0;
+    transform: scale(1.07);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes revelarElemento {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes revelarColecao {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+    letter-spacing: .3em;
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    letter-spacing: .14em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animacoes-ativas .foto-modelo,
+  .animacoes-ativas .marca,
+  .animacoes-ativas .subtitulo,
+  .animacoes-ativas .colecao,
+  .animacoes-ativas .data,
+  .animacoes-ativas .contador-area,
+  .animacoes-ativas .botao-instagram:not([hidden]),
+  .cursor-digitacao {
+    animation: none;
+  }
+
+  .cursor-digitacao {
+    display: none;
+  }
+}

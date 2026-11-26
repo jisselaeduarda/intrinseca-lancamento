@@ -65,3 +65,38 @@ if (!terminou) {
     }
   }, 1000);
 }
+
+// ABERTURA ANIMADA DA INTRÍNSECA
+
+const textoDigitando = document.getElementById("texto-digitando");
+const cursorDigitacao = document.querySelector(".cursor-digitacao");
+
+const movimentoReduzido = window.matchMedia(
+  "(prefers-reduced-motion: reduce)"
+).matches;
+
+if (textoDigitando && !movimentoReduzido) {
+  document.body.classList.add("animacoes-ativas");
+
+  const frase = textoDigitando.textContent.trim();
+  textoDigitando.textContent = "";
+
+  let posicao = 0;
+
+  function escreverFrase() {
+    if (posicao < frase.length) {
+      textoDigitando.textContent += frase.charAt(posicao);
+      posicao++;
+      setTimeout(escreverFrase, 115);
+    } else {
+      setTimeout(() => {
+        if (cursorDigitacao) {
+          cursorDigitacao.style.opacity = "0";
+          cursorDigitacao.style.animation = "none";
+        }
+      }, 1100);
+    }
+  }
+
+  setTimeout(escreverFrase, 650);
+}
