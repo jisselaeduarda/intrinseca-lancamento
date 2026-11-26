@@ -1,12 +1,16 @@
 
 "use strict";
 
-// Lançamento: 12/12/2026, 00h, horário de Brasília
+// ========================================
+// INTRÍNSECA ATELIER — PRÉ-LANÇAMENTO
+// ========================================
+
+// Lançamento: 12/12/2026, meia-noite em Brasília
 const dataLancamento = new Date(
   "2026-12-12T00:00:00-03:00"
 ).getTime();
 
-// Preencher quando o Alan confirmar o Instagram
+// Preencher quando o Instagram for confirmado
 const instagramUrl = "";
 
 const elementos = {
@@ -20,13 +24,19 @@ const contadorArea = document.querySelector(".contador-area");
 const mensagem = document.getElementById("mensagem-lancamento");
 const botaoInstagram = document.getElementById("instagram");
 
+// ========================================
+// CONTAGEM REGRESSIVA
+// ========================================
+
 function formatar(numero) {
   return String(numero).padStart(2, "0");
 }
 
 function atualizarContagem() {
-  const agora = Date.now();
-  const diferenca = Math.max(0, dataLancamento - agora);
+  const diferenca = Math.max(
+    0,
+    dataLancamento - Date.now()
+  );
 
   const totalSegundos = Math.floor(diferenca / 1000);
 
@@ -49,54 +59,76 @@ function atualizarContagem() {
   return false;
 }
 
-// Configurar Instagram somente com link válido
-if (/^https:\/\/(www\.)?instagram\.com\//i.test(instagramUrl)) {
-  botaoInstagram.href = instagramUrl;
-  botaoInstagram.hidden = false;
-}
-
-// Iniciar contador
-const terminou = atualizarContagem();
-
-if (!terminou) {
-  const intervalo = setInterval(() => {
+if (!atualizarContagem()) {
+  const intervaloContador = setInterval(() => {
     if (atualizarContagem()) {
-      clearInterval(intervalo);
+      clearInterval(intervaloContador);
     }
   }, 1000);
 }
 
-// ABERTURA ANIMADA DA INTRÍNSECA
+// ========================================
+// INSTAGRAM
+// ========================================
 
-const textoDigitando = document.getElementById("texto-digitando");
-const cursorDigitacao = document.querySelector(".cursor-digitacao");
+if (botaoInstagram && instagramUrl) {
+  try {
+    const url = new URL(instagramUrl);
 
-const movimentoReduzido = window.matchMedia(
+    if (
+      url.protocol === "https:" &&
+      ["instagram.com", "www.instagram.com"].includes(
+        url.hostname.toLowerCase()
+      )
+    ) {
+      botaoInstagram.href = url.href;
+      botaoInstagram.hidden = false;
+    }
+  } catch {
+    console.warn("Link do Instagram inválido.");
+  }
+}
+
+// ========================================
+// ANIMAÇÃO CINEMATOGRÁFICA
+// ========================================
+
+const titulo = document.getElementById("texto-digitando");
+const cursor = document.querySelector(".cursor-digitacao");
+
+const reduzirMovimento = window.matchMedia(
   "(prefers-reduced-motion: reduce)"
 ).matches;
 
-if (textoDigitando && !movimentoReduzido) {
+if (titulo && !reduzirMovimento) {
+  const frase = titulo.textContent.trim();
+
+  // Ativa as animações CSS
   document.body.classList.add("animacoes-ativas");
 
-  const frase = textoDigitando.textContent.trim();
-  textoDigitando.textContent = "";
+  // Mantém a largura do título enquanto digita
+  titulo.style.display = "inline-block";
+  titulo.style.minWidth = `${frase.length}ch`;
+  titulo.style.textAlign = "left";
 
-  let posicao = 0;
+  titulo.textContent = "";
 
-  function escreverFrase() {
-    if (posicao < frase.length) {
-      textoDigitando.textContent += frase.charAt(posicao);
-      posicao++;
-      setTimeout(escreverFrase, 115);
-    } else {
+  let indice = 0;
+
+  function digitar() {
+    if (indice < frase.length) {
+      titulo.textContent += frase.charAt(indice);
+      indice++;
+
+      setTimeout(digitar, 190);
+    } else if (cursor) {
       setTimeout(() => {
-        if (cursorDigitacao) {
-          cursorDigitacao.style.opacity = "0";
-          cursorDigitacao.style.animation = "none";
-        }
-      }, 1100);
+        cursor.style.animation = "none";
+        cursor.style.opacity = "0";
+      }, 1200);
     }
   }
 
-  setTimeout(escreverFrase, 650);
+  // Começa após a entrada inicial da fotografia
+  setTimeout(digitar, 1300);
 }
