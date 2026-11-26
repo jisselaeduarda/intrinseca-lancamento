@@ -107,10 +107,8 @@ if (titulo && !reduzirMovimento) {
   document.body.classList.add("animacoes-ativas");
 
   // Mantém a largura do título enquanto digita
-  titulo.style.display = "inline-block";
-  titulo.style.minWidth = `${frase.length}ch`;
-  titulo.style.textAlign = "left";
-
+ titulo.style.display = "inline-block";
+titulo.style.textAlign = "center";
   titulo.textContent = "";
 
   let indice = 0;

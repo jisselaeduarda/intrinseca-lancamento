@@ -526,3 +526,24 @@ h1 {
     display: none;
   }
 }
+
+/* Centralização da máquina de escrever */
+
+.titulo-digitando {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+#texto-digitando {
+  min-width: 0;
+  text-align: center;
+}
+
+/* Remover o cursor vertical */
+
+.cursor-digitacao {
+  display: none !important;
+}
