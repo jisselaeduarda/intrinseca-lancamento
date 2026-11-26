@@ -11,7 +11,7 @@ const dataLancamento = new Date(
 ).getTime();
 
 // Preencher quando o Instagram for confirmado
-const instagramUrl = "";
+const instagramUrl = "https://www.instagram.com/intrinsica_atelier/";
 
 const elementos = {
   dias: document.getElementById("dias"),
